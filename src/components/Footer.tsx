@@ -1,13 +1,6 @@
-import { profile } from "@/data/profile";
+import { navLinks as explore, profile } from "@/data/profile";
 
 const year = new Date().getFullYear();
-
-const explore = [
-  { href: "#work", label: "Work" },
-  { href: "#about", label: "Approach" },
-  { href: "#why", label: "Why Waylink" },
-  { href: "#faq", label: "FAQ" },
-];
 
 export function Footer() {
   return (
@@ -19,7 +12,7 @@ export function Footer() {
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-sm font-bold text-accent-foreground">
                 S
               </span>
-              <span className="font-semibold tracking-tight">Sawar Singh</span>
+              <span className="font-semibold tracking-tight">{profile.name}</span>
             </div>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
               {profile.tagline}

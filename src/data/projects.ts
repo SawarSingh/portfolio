@@ -8,10 +8,28 @@ export type ProjectScreenshot = {
   caption: string;
 };
 
+export type DemoVideo = {
+  src: string;
+  poster: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
+  /** One line shown on cards, under the title. */
+  tagline: string;
   summary: string;
+  /** Short category label, e.g. "Commute app" or "Booking site". */
+  category: string;
+  stack: string[];
+  platforms: string[];
+  /** Image for the home page collage; defaults to the demo poster. */
+  cover?: string;
+  /** Screen-recorded walkthroughs with captions. */
+  demo?: {
+    desktop: DemoVideo;
+    phone?: DemoVideo;
+  };
   description: string[];
   features?: string[];
   highlights?: string[];
@@ -29,6 +47,14 @@ export const projects: Project[] = [
   {
     slug: "wayline",
     title: "Wayline",
+    tagline: "Tells Delhi commuters when to leave, not just how long the drive is.",
+    category: "Commute app",
+    stack: ["Next.js", "TypeScript", "SQLite", "TomTom APIs", "Capacitor", "WidgetKit", "Chrome extension"],
+    platforms: ["Web", "iPhone", "iOS widget", "Chrome"],
+    demo: {
+      desktop: { src: "/projects/demos/wayline-demo-desktop.mp4", poster: "/projects/demos/wayline-demo-desktop.jpg" },
+      phone: { src: "/projects/demos/wayline-demo-phone.mp4", poster: "/projects/demos/wayline-demo-phone.jpg" },
+    },
     summary:
       "Every arrival, precisely timed. Wayline is a Delhi NCR commute companion that solves backwards from your arrival target to a leave-by time, using live traffic snapshots and historical durations learned by clock time. It ships as a responsive web board, an iPhone app, a home-screen widget, and a Chrome reminder extension.",
     description: [
@@ -78,7 +104,7 @@ export const projects: Project[] = [
     links: [
       {
         label: "Live app",
-        url: "https://wayline-production-9f677978.up.railway.app",
+        url: "https://wayline.up.railway.app",
       },
       { label: "GitHub", url: "https://github.com/SawarSingh/wayline" },
     ],
@@ -86,6 +112,15 @@ export const projects: Project[] = [
   {
     slug: "fade-and-co",
     title: "Fade & Co.",
+    tagline: "Online booking, reminders and a staff schedule for an independent barbershop.",
+    category: "Booking site",
+    cover: "/projects/fadeandco-home.jpg",
+    stack: ["Next.js", "TypeScript", "SQLite", "Tailwind CSS", "Docker", "Railway"],
+    platforms: ["Web", "Mobile web"],
+    demo: {
+      desktop: { src: "/projects/demos/fadeandco-demo-desktop.mp4", poster: "/projects/demos/fadeandco-demo-desktop.jpg" },
+      phone: { src: "/projects/demos/fadeandco-demo-phone.mp4", poster: "/projects/demos/fadeandco-demo-phone.jpg" },
+    },
     summary:
       "A booking website for an independent barbershop. Clients see prices, pick a barber and book a real free time in under a minute, with confirmation and reminder emails. Staff get a simple schedule to run the day, block time off and edit prices.",
     concept:

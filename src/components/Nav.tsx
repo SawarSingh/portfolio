@@ -1,14 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { profile } from "@/data/profile";
-
-const links = [
-  { href: "#work", label: "Work" },
-  { href: "#about", label: "Approach" },
-  { href: "#why", label: "Why Waylink" },
-  { href: "#faq", label: "FAQ" },
-];
+import { navLinks as links, profile } from "@/data/profile";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -24,8 +18,8 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a
-          href="#top"
+        <Link
+          href="/"
           className="flex items-center gap-3"
           onClick={() => setOpen(false)}
         >
@@ -33,29 +27,29 @@ export function Nav() {
             S
           </span>
           <span className="text-sm font-semibold tracking-tight sm:text-base">
-            Sawar Singh
+            {profile.name}
           </span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-7 md:flex">
           {links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="text-sm text-muted-foreground transition-colors hover:text-accent"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={`mailto:${profile.email}`}
+          <Link
+            href="/#contact"
             className="hidden rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex"
           >
             Let&apos;s talk
-          </a>
+          </Link>
           <button
             type="button"
             aria-label="Toggle menu"
@@ -86,22 +80,22 @@ export function Nav() {
       {open && (
         <nav className="border-t border-border/60 bg-background px-6 py-3 md:hidden">
           {links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
               className="block py-2 text-sm text-muted-foreground transition-colors hover:text-accent"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href={`mailto:${profile.email}`}
+          <Link
+            href="/#contact"
             onClick={() => setOpen(false)}
             className="block py-2 text-sm font-medium text-accent"
           >
             Let&apos;s talk
-          </a>
+          </Link>
         </nav>
       )}
     </header>
