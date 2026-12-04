@@ -29,7 +29,7 @@ export const profile: Profile = {
     "I'm a software engineer in Delhi. I take products from an idea to something real people use: the interface, the backend, the data, and the deployment.",
     "I've shipped a commute app across the web, iPhone, a home-screen widget and a Chrome extension, and booking software for small businesses. I like work where the design and the engineering both have to be right, and I care about things being fast, clear and dependable.",
   ],
-  email: "hello@example.com",
+  email: "sawar.pratapsingh2021@gmail.com",
   resumeUrl: "",
   socials: [
     { label: "GitHub", url: "https://github.com/SawarSingh" },
