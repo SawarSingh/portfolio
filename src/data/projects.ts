@@ -19,6 +19,8 @@ export type Project = {
   year: number;
   featured?: boolean;
   status?: "live" | "in-progress" | "archived";
+  /** Set for self-initiated builds for a fictional client; explains where the brief came from. */
+  concept?: string;
   image?: string;
   links: ProjectLink[];
 };
@@ -80,6 +82,57 @@ export const projects: Project[] = [
       },
       { label: "GitHub", url: "https://github.com/SawarSingh/wayline" },
     ],
+  },
+  {
+    slug: "fade-and-co",
+    title: "Fade & Co.",
+    summary:
+      "A booking website for an independent barbershop. Clients see prices, pick a barber and book a real free time in under a minute, with confirmation and reminder emails. Staff get a simple schedule to run the day, block time off and edit prices.",
+    concept:
+      "Fade & Co. is a fictional shop. The brief comes from problems a real salon owner described publicly after their WordPress site let them down: slow pages on phones, double bookings, appointments that never confirmed, unclear prices, plugin updates breaking the layout, and weak local search.",
+    description: [
+      "Small shops need booking that just works, not a stack of plugins. I built Fade & Co. as a single Next.js app with no runtime dependencies beyond the framework: a fast public site, a four-step booking flow, private manage links for clients, and a password-protected admin for the shop.",
+      "Double booking is ruled out by the database rather than by hoping two clicks don't collide. Every booking and every blocked break holds one row per 15-minute slot, keyed on barber, date and slot, so two holders of the same slot can never both be saved. Availability, lead time, opening hours and the booking window are checked again on the server, and the booking logic is covered by tests.",
+    ],
+    features: [
+      "Four-step booking: service, barber or \"any barber\", date and time, details. Only genuinely free times are shown.",
+      "Confirmation and day-before reminder emails, with a private link to view, cancel (up to 2 hours before) or add the appointment to a calendar.",
+      "Staff schedule with expected takings, and one-click done, no-show or cancel for each appointment.",
+      "Block off lunches, breaks and days off; edit service prices, lengths and availability without touching code.",
+      "\"Any barber\" assigns the free barber with the fewest bookings that day.",
+      "Local business structured data, sitemap and opening hours for local search.",
+    ],
+    highlights: [
+      "Made double booking impossible at the database level with a per-slot primary key, covered by tests.",
+      "Kept the public site fast on phones: no plugins, no client-side libraries beyond React.",
+      "Built a real email trail (confirmation, reminder, cancellation) that works with Resend or logs to an outbox without a provider.",
+      "Signed, httpOnly admin sessions; private, unguessable manage links for clients.",
+    ],
+    screenshots: [
+      {
+        src: "/projects/fadeandco-home.jpg",
+        caption: "Home page: next opening, services and prices, barbers and hours.",
+      },
+      {
+        src: "/projects/fadeandco-booking.jpg",
+        caption: "Booking flow: only real free times are shown, with a live summary.",
+      },
+      {
+        src: "/projects/fadeandco-confirmation.jpg",
+        caption: "Confirmation page with add-to-calendar and online cancellation.",
+      },
+      {
+        src: "/projects/fadeandco-admin.jpg",
+        caption: "Staff schedule: the day's appointments and expected takings.",
+      },
+      {
+        src: "/projects/fadeandco-mobile.jpg",
+        caption: "The home page at phone width.",
+      },
+    ],
+    year: 2026,
+    image: "/projects/fadeandco.svg",
+    links: [],
   },
 ];
 
