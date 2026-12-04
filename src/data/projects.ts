@@ -132,7 +132,11 @@ export const projects: Project[] = [
     ],
     year: 2026,
     image: "/projects/fadeandco.svg",
-    links: [],
+    status: "live",
+    links: [
+      { label: "Live demo", url: "https://web-production-943f6098.up.railway.app" },
+      { label: "GitHub", url: "https://github.com/SawarSingh/fadeandco" },
+    ],
   },
 ];
 
