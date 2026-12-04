@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { projects } from "@/data/projects";
+import { ProjectCard, statusLabels } from "@/components/ProjectCard";
 
 export function Projects() {
-  const project = projects[0];
+  const [project, ...more] = projects;
   if (!project) return null;
 
   const cover = project.screenshots?.[0]?.src ?? project.image;
@@ -17,7 +18,7 @@ export function Projects() {
           Selected work
         </p>
         <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">
-          One product, built end to end.
+          Products, built end to end.
         </h2>
       </div>
 
@@ -43,8 +44,12 @@ export function Projects() {
         <div>
           <div className="flex items-center gap-3 text-sm text-muted-foreground">
             <span>{project.year}</span>
-            <span className="h-1 w-1 rounded-full bg-accent" />
-            <span className="text-accent">Live</span>
+            {project.status ? (
+              <>
+                <span className="h-1 w-1 rounded-full bg-accent" />
+                <span className="text-accent">{statusLabels[project.status]}</span>
+              </>
+            ) : null}
           </div>
 
           <h3 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -84,6 +89,21 @@ export function Projects() {
           </div>
         </div>
       </div>
+
+      {more.length > 0 ? (
+        <div className="mt-24">
+          <h3 className="text-2xl font-semibold tracking-tight">More work</h3>
+          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+            Includes concept builds: complete products for fictional businesses, built from
+            requirements real owners have described.
+          </p>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {more.map((p) => (
+              <ProjectCard key={p.slug} project={p} />
+            ))}
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

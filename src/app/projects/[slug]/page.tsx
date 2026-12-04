@@ -58,6 +58,12 @@ export default async function ProjectPage({
             <p className="mt-4 text-lg text-muted-foreground">
               {project.summary}
             </p>
+            {project.concept ? (
+              <p className="mt-6 rounded-xl border border-border bg-muted/40 px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+                <span className="font-medium text-foreground">Concept build. </span>
+                {project.concept}
+              </p>
+            ) : null}
           </header>
 
           {project.image ? (

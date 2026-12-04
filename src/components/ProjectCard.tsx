@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/projects";
 
-const statusLabels: Record<NonNullable<Project["status"]>, string> = {
+export const statusLabels: Record<NonNullable<Project["status"]>, string> = {
   live: "Live",
   "in-progress": "In progress",
   archived: "Archived",
@@ -34,7 +34,11 @@ export function ProjectCard({ project }: { project: Project }) {
           <h3 className="text-lg font-semibold tracking-tight">
             <Link href={`/projects/${project.slug}`}>{project.title}</Link>
           </h3>
-          {project.status ? (
+          {project.concept ? (
+            <span className="shrink-0 rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground">
+              Concept build
+            </span>
+          ) : project.status ? (
             <span className="shrink-0 text-xs text-muted-foreground">
               {statusLabels[project.status]}
             </span>
