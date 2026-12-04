@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { projects, getProject } from "@/data/projects";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { DemoPlayer } from "@/components/DemoVideo";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -42,7 +43,7 @@ export default async function ProjectPage({
     <>
       <Nav />
       <main className="flex flex-1 flex-col">
-        <article className="mx-auto w-full max-w-3xl px-6 py-16 sm:py-24">
+        <article className="mx-auto w-full max-w-4xl px-6 py-16 sm:py-24">
           <Link
             href="/#work"
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -51,7 +52,11 @@ export default async function ProjectPage({
           </Link>
 
           <header className="mt-8">
-            <p className="text-sm text-muted-foreground">{project.year}</p>
+            <p className="text-sm text-muted-foreground">
+              <span className="font-medium uppercase tracking-[0.16em] text-accent">{project.category}</span>
+              <span className="mx-2">·</span>
+              {project.year}
+            </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
               {project.title}
             </h1>
@@ -66,7 +71,19 @@ export default async function ProjectPage({
             ) : null}
           </header>
 
-          {project.image ? (
+          {project.demo ? (
+            <section className="mt-12" aria-labelledby="demo-heading">
+              <h2 id="demo-heading" className="text-sm font-medium">
+                Watch how it works
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                A recorded walkthrough of the real app, with each step captioned.
+              </p>
+              <div className="mt-5">
+                <DemoPlayer project={project} />
+              </div>
+            </section>
+          ) : project.image ? (
             <figure className="mt-10">
               <div className="relative aspect-[1200/630] overflow-hidden rounded-2xl border border-border bg-muted">
                 <Image
@@ -78,13 +95,31 @@ export default async function ProjectPage({
                   priority
                 />
               </div>
-              {project.screenshots?.[0] ? (
-                <figcaption className="mt-3 text-center text-xs text-muted-foreground">
-                  {project.screenshots[0].caption}
-                </figcaption>
-              ) : null}
             </figure>
           ) : null}
+
+          <dl className="mt-12 grid gap-6 border-y border-border py-6 sm:grid-cols-2">
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Platforms</dt>
+              <dd className="mt-3 flex flex-wrap gap-2">
+                {project.platforms.map((p) => (
+                  <span key={p} className="rounded-full bg-muted px-3 py-1 text-xs">
+                    {p}
+                  </span>
+                ))}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Built with</dt>
+              <dd className="mt-3 flex flex-wrap gap-2">
+                {project.stack.map((t) => (
+                  <span key={t} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
+                    {t}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          </dl>
 
           {project.screenshots?.length ? (
             <section className="mt-12">

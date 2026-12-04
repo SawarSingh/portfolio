@@ -2,24 +2,24 @@ import { profile } from "@/data/profile";
 
 const questions = [
   {
-    q: "What kind of work do you do?",
-    a: "I build web and mobile products with a focus on real-time data, clear interfaces, and dependable delivery. I enjoy problems where the UX and the underlying engineering matter equally.",
+    q: "What kind of projects do you take on?",
+    a: "Web apps, business websites with booking or ordering, dashboards, mobile apps built on the web, and browser extensions. If it runs in a browser or on a phone, I can probably help.",
   },
   {
-    q: "What is Waylink?",
-    a: "Waylink is a Delhi NCR commute companion. It solves backwards from your arrival target to a leave-by time using live traffic and recorded history, then follows you across the web, iPhone, widget, and browser extension.",
+    q: "Do you work with clients outside India?",
+    a: "Yes. I work remotely and keep to clear written updates, so time zones don't get in the way.",
   },
   {
-    q: "What did you build for it?",
-    a: "The responsive web board, the iPhone app and home-screen widget, the browser reminder extension, and the account and device-access pieces that keep all of them in sync.",
+    q: "What are concept builds?",
+    a: "Complete products I build for fictional businesses, using requirements real owners have described publicly. They show how I'd solve a real problem; they aren't client work.",
   },
   {
-    q: "Are you available for new work?",
-    a: "Yes. I'm open to freelance work, full-time roles, and interesting collaborations.",
+    q: "Will I own the code?",
+    a: "Yes. You get the full source code, the deployment set up on your accounts, and notes on how to run it.",
   },
   {
-    q: "How can I reach you?",
-    a: `Email is fastest: ${profile.email}. You can also find me on LinkedIn and GitHub through the links below.`,
+    q: "How do we start?",
+    a: `Send a few lines about what you need and when. I'll reply with questions or a short plan. Email: ${profile.email}.`,
   },
 ];
 

@@ -16,11 +16,11 @@ export function Contact() {
             Contact
           </p>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">
-            Have something in mind?
+            Have a project in mind?
           </h2>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-            I&apos;m open to freelance work, full-time roles, and interesting
-            collaborations. The fastest way to reach me is email.
+            Tell me what you&apos;re building and when you need it. I&apos;ll reply with
+            questions or a short plan. I&apos;m also open to full-time roles.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">

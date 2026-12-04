@@ -5,32 +5,50 @@ export type Social = {
 
 export type Profile = {
   name: string;
+  shortName: string;
   role: string;
   tagline: string;
   location: string;
+  availability: string;
   bio: string[];
   email: string;
   resumeUrl?: string;
   socials: Social[];
+  skills: { group: string; items: string[] }[];
 };
 
 export const profile: Profile = {
   name: "Sawar Pratap Singh",
-  role: "Software Engineer",
-  tagline: "I build fast, thoughtful web and mobile applications.",
-  location: "Delhi, India",
+  shortName: "Sawar",
+  role: "Full-stack developer",
+  tagline:
+    "I design and build complete web and mobile products, from the first sketch to a live deployment.",
+  location: "Delhi, India · working with clients worldwide",
+  availability: "Available for freelance projects",
   bio: [
-    "I'm a software engineer who enjoys turning ideas into products people actually use. I care about performance, clean interfaces, and shipping work that holds up in the real world.",
-    "Lately I've been building data-rich dashboards and cross-platform apps. I like problems that mix real-time data, good UX, and a bit of polish.",
+    "I'm a software engineer in Delhi. I take products from an idea to something real people use: the interface, the backend, the data, and the deployment.",
+    "I've shipped a commute app across the web, iPhone, a home-screen widget and a Chrome extension, and booking software for small businesses. I like work where the design and the engineering both have to be right, and I care about things being fast, clear and dependable.",
   ],
-  email: "hello@example.com",
+  email: "sawar.pratapsingh2021@gmail.com",
   resumeUrl: "",
   socials: [
-    { label: "GitHub", url: "https://github.com/your-username" },
+    { label: "GitHub", url: "https://github.com/SawarSingh" },
     {
       label: "LinkedIn",
       url: "https://www.linkedin.com/in/sawar-singh-04a08514b/",
     },
-    { label: "X", url: "https://x.com/your-username" },
+  ],
+  skills: [
+    { group: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
+    { group: "Backend & data", items: ["Node.js", "REST APIs", "SQLite", "Postgres", "Auth & OAuth"] },
+    { group: "Mobile & extensions", items: ["Capacitor", "iOS widgets (WidgetKit)", "Chrome extensions"] },
+    { group: "Shipping", items: ["Docker", "Vercel", "Railway", "Automated tests"] },
   ],
 };
+
+export const navLinks = [
+  { href: "/#work", label: "Work" },
+  { href: "/#services", label: "Services" },
+  { href: "/#about", label: "About" },
+  { href: "/#contact", label: "Contact" },
+];
