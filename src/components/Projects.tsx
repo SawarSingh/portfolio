@@ -1,9 +1,13 @@
 import { projects } from "@/data/projects";
-import { ProjectCard } from "@/components/ProjectCard";
+import { CompactProjectCard, ProjectCard } from "@/components/ProjectCard";
 
 export function Projects() {
   if (projects.length === 0) return null;
-  const hasConcept = projects.some((p) => p.concept);
+  // Featured projects get the full showcase; the rest are listed more compactly underneath.
+  const featured = projects.filter((p) => p.featured);
+  const lead = featured.length > 0 ? featured : projects;
+  const others = projects.filter((p) => !lead.includes(p));
+  const hasConcept = others.some((p) => p.concept);
 
   return (
     <section id="work" className="mx-auto w-full max-w-6xl scroll-mt-20 px-6 py-20 sm:py-28">
@@ -16,19 +20,32 @@ export function Projects() {
             work on desktop and on a phone.
           </p>
         </div>
-        {hasConcept ? (
-          <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">Concept builds</span> are complete products for fictional
-            businesses, built from requirements real owners have described.
-          </p>
-        ) : null}
       </div>
 
       <div className="mt-14 space-y-10">
-        {projects.map((project, i) => (
+        {lead.map((project, i) => (
           <ProjectCard key={project.slug} project={project} index={i} />
         ))}
       </div>
+
+      {others.length > 0 ? (
+        <div className="mt-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">Also built</h3>
+            {hasConcept ? (
+              <p className="max-w-md text-xs leading-relaxed text-muted-foreground">
+                <span className="font-medium text-foreground">Concept builds</span> are complete products for fictional
+                businesses, built from requirements real owners have described.
+              </p>
+            ) : null}
+          </div>
+          <div className="mt-5 grid gap-5 lg:grid-cols-2">
+            {others.map((project) => (
+              <CompactProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }
