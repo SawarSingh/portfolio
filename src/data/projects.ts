@@ -29,6 +29,8 @@ export type Project = {
   demo?: {
     desktop: DemoVideo;
     phone?: DemoVideo;
+    /** Shown above the player; defaults to describing a recorded walkthrough. */
+    note?: string;
   };
   description: string[];
   features?: string[];
@@ -110,19 +112,23 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "murmur",
-    title: "Murmur",
+    slug: "saymuse",
+    title: "Saymuse",
     tagline: "Hold a key, say it, let go: private voice dictation into any Mac app.",
     category: "Mac app",
-    cover: "/projects/murmur-cover.jpg",
+    cover: "/projects/saymuse-cover.jpg",
+    demo: {
+      desktop: { src: "/projects/demos/saymuse-demo-desktop.mp4", poster: "/projects/demos/saymuse-demo-desktop.jpg" },
+      note: "An animated walkthrough built from Saymuse's real recording pill, its status labels and the app icon; the apps it types into are stand-ins. Unmute to hear the dictation.",
+    },
     stack: ["Swift", "SwiftUI", "AppKit", "WhisperKit", "Core ML", "Ollama", "Claude API"],
     platforms: ["macOS menu bar"],
     summary:
       "A menu bar app for push-to-talk dictation. Hold fn, speak, release, and clean text is pasted into whatever field has focus: Mail, Slack, a browser, an editor. Speech is transcribed on the Mac with Whisper, so audio never leaves the machine, and an optional cleanup pass removes filler words and self-corrections.",
     description: [
-      "Murmur is a native macOS app built in Swift. A global hotkey listener starts recording while the key is held, a floating pill shows a live waveform, and on release the audio is transcribed on-device with Whisper running on Core ML and the Neural Engine. The result is pasted into the focused field in any app.",
+      "Saymuse is a native macOS app built in Swift. A global hotkey listener starts recording while the key is held, a floating pill shows a live waveform, and on release the audio is transcribed on-device with Whisper running on Core ML and the Neural Engine. The result is pasted into the focused field in any app.",
       "Raw speech isn't writing, so the text goes through two cleanup stages. A built-in filter drops filler sounds and stutters instantly with no AI. An optional language model, either a local open-source model through Ollama or the Claude API, then handles the harder cases: \"like\" and \"you know\", false starts, and corrections such as \"at 3, no wait, at 4\". It matches the tone of the app you're typing in, formal in email and casual in chat.",
-      "It also adapts to you without retraining any model. A personal dictionary steers recognition toward your names and jargon, and Murmur learns spellings from your corrections, suggests words you use often, adjusts each app's style to your edits, and shows the cleanup model examples of your own writing.",
+      "It also adapts to you without retraining any model. A personal dictionary steers recognition toward your names and jargon, and Saymuse learns spellings from your corrections, suggests words you use often, adjusts each app's style to your edits, and shows the cleanup model examples of your own writing.",
     ],
     features: [
       "Push-to-talk on fn (or another key), and double-tap for hands-free dictation.",
@@ -140,18 +146,18 @@ export const projects: Project[] = [
     ],
     screenshots: [
       {
-        src: "/projects/murmur-settings.jpg",
+        src: "/projects/saymuse-settings.jpg",
         caption: "Settings: hold-to-dictate key, hands-free mode and permissions, with tabs for models, dictionary, snippets, style and cleanup.",
       },
     ],
     year: 2026,
     featured: true,
-    image: "/projects/murmur-cover.jpg",
+    image: "/projects/saymuse-cover.jpg",
     status: "live",
     links: [
-      { label: "Live site", url: "https://murmurmac.vercel.app" },
-      { label: "Download for Mac", url: "https://github.com/SawarSingh/murmur/releases/latest/download/Murmur.dmg" },
-      { label: "GitHub", url: "https://github.com/SawarSingh/murmur" },
+      { label: "Live site", url: "https://saymuse.vercel.app" },
+      { label: "Download for Mac", url: "https://github.com/SawarSingh/saymuse/releases/latest/download/Saymuse.dmg" },
+      { label: "GitHub", url: "https://github.com/SawarSingh/saymuse" },
     ],
   },
   {

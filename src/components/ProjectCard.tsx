@@ -11,7 +11,9 @@ export const statusLabels: Record<NonNullable<Project["status"]>, string> = {
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const cover = project.demo?.desktop.poster ?? project.cover ?? project.screenshots?.[0]?.src ?? project.image;
-  const live = project.links.find((l) => /live/i.test(l.label));
+  // The main call to action: a live demo, or a download for desktop apps.
+  const live = project.links.find((l) => /live|download/i.test(l.label));
+  const liveLabel = live && /download/i.test(live.label) ? `${live.label} ↓` : "Try it live ↗";
   const code = project.links.find((l) => /github/i.test(l.label));
 
   return (
@@ -85,7 +87,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
               rel="noreferrer"
               className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-accent/60 hover:text-accent"
             >
-              Try it live ↗
+              {liveLabel}
             </a>
           ) : null}
           {code ? (
@@ -107,7 +109,9 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
 /** A smaller card for projects that aren't featured: still visible, without taking over the page. */
 export function CompactProjectCard({ project }: { project: Project }) {
   const cover = project.cover ?? project.demo?.desktop.poster ?? project.screenshots?.[0]?.src ?? project.image;
-  const live = project.links.find((l) => /live/i.test(l.label));
+  // The main call to action: a live demo, or a download for desktop apps.
+  const live = project.links.find((l) => /live|download/i.test(l.label));
+  const liveLabel = live && /download/i.test(live.label) ? `${live.label} ↓` : "Try it live ↗";
 
   return (
     <article className="group grid items-center gap-6 rounded-2xl border border-border bg-card/40 p-4 transition-colors hover:border-accent/40 sm:grid-cols-[220px_1fr] sm:p-5">
@@ -137,7 +141,7 @@ export function CompactProjectCard({ project }: { project: Project }) {
           </Link>
           {live ? (
             <a href={live.url} target="_blank" rel="noreferrer" className="text-muted-foreground transition-colors hover:text-accent">
-              Try it live ↗
+              {liveLabel}
             </a>
           ) : null}
         </div>

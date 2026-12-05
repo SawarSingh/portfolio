@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
         destination: "/projects/wayline",
         permanent: true,
       },
+      {
+        source: "/projects/murmur",
+        destination: "/projects/saymuse",
+        permanent: true,
+      },
     ];
   },
   images: {
