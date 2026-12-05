@@ -77,7 +77,7 @@ export default async function ProjectPage({
                 Watch how it works
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                A recorded walkthrough of the real app, with each step captioned.
+                {project.demo.note ?? "A recorded walkthrough of the real app, with each step captioned."}
               </p>
               <div className="mt-5">
                 <DemoPlayer project={project} />

@@ -29,6 +29,8 @@ export type Project = {
   demo?: {
     desktop: DemoVideo;
     phone?: DemoVideo;
+    /** Shown above the player; defaults to describing a recorded walkthrough. */
+    note?: string;
   };
   description: string[];
   features?: string[];
@@ -115,6 +117,10 @@ export const projects: Project[] = [
     tagline: "Hold a key, say it, let go: private voice dictation into any Mac app.",
     category: "Mac app",
     cover: "/projects/murmur-cover.jpg",
+    demo: {
+      desktop: { src: "/projects/demos/murmur-demo-desktop.mp4", poster: "/projects/demos/murmur-demo-desktop.jpg" },
+      note: "An animated walkthrough built from Murmur's real recording pill, its status labels and the app icon; the apps it types into are stand-ins. Unmute to hear the dictation.",
+    },
     stack: ["Swift", "SwiftUI", "AppKit", "WhisperKit", "Core ML", "Ollama", "Claude API"],
     platforms: ["macOS menu bar"],
     summary:
