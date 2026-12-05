@@ -10,7 +10,7 @@ export const statusLabels: Record<NonNullable<Project["status"]>, string> = {
 };
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const cover = project.demo?.desktop.poster ?? project.screenshots?.[0]?.src ?? project.image;
+  const cover = project.demo?.desktop.poster ?? project.cover ?? project.screenshots?.[0]?.src ?? project.image;
   const live = project.links.find((l) => /live/i.test(l.label));
   const code = project.links.find((l) => /github/i.test(l.label));
 
@@ -76,7 +76,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             href={`/projects/${project.slug}`}
             className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
           >
-            Case study & demo
+            {project.demo ? "Case study & demo" : "Case study"}
           </Link>
           {live ? (
             <a
