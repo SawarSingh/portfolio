@@ -27,7 +27,7 @@ export const profile: Profile = {
   availability: "Available for freelance projects",
   bio: [
     "I'm a software engineer in Delhi. I take products from an idea to something real people use: the interface, the backend, the data, and the deployment.",
-    "I've shipped a commute app across the web, iPhone, a home-screen widget and a Chrome extension, and booking software for small businesses. I like work where the design and the engineering both have to be right, and I care about things being fast, clear and dependable.",
+    "I've shipped a commute app across the web, iPhone, a home-screen widget and a Chrome extension, booking software for small businesses, and a private voice dictation app for the Mac. I like work where the design and the engineering both have to be right, and I care about things being fast, clear and dependable.",
   ],
   email: "sawar.pratapsingh2021@gmail.com",
   resumeUrl: "",
@@ -41,7 +41,7 @@ export const profile: Profile = {
   skills: [
     { group: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
     { group: "Backend & data", items: ["Node.js", "REST APIs", "SQLite", "Postgres", "Auth & OAuth"] },
-    { group: "Mobile & extensions", items: ["Capacitor", "iOS widgets (WidgetKit)", "Chrome extensions"] },
+    { group: "Mobile, desktop & extensions", items: ["Swift & SwiftUI (macOS)", "Capacitor", "iOS widgets (WidgetKit)", "Chrome extensions"] },
     { group: "Shipping", items: ["Docker", "Vercel", "Railway", "Automated tests"] },
   ],
 };
