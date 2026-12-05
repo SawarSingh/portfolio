@@ -103,3 +103,45 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
     </article>
   );
 }
+
+/** A smaller card for projects that aren't featured: still visible, without taking over the page. */
+export function CompactProjectCard({ project }: { project: Project }) {
+  const cover = project.cover ?? project.demo?.desktop.poster ?? project.screenshots?.[0]?.src ?? project.image;
+  const live = project.links.find((l) => /live/i.test(l.label));
+
+  return (
+    <article className="group grid items-center gap-6 rounded-2xl border border-border bg-card/40 p-4 transition-colors hover:border-accent/40 sm:grid-cols-[220px_1fr] sm:p-5">
+      {cover ? (
+        <Link href={`/projects/${project.slug}`} className="block overflow-hidden rounded-xl border border-border bg-muted">
+          <Image src={cover} alt={`${project.title} preview`} width={640} height={400} className="aspect-[16/10] h-auto w-full object-cover" />
+        </Link>
+      ) : null}
+      <div>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="font-medium uppercase tracking-[0.16em] text-accent">{project.category}</span>
+          <span className="h-1 w-1 rounded-full bg-border" />
+          <span className="text-muted-foreground">{project.year}</span>
+          {project.concept ? (
+            <span className="rounded-full border border-border px-2.5 py-0.5 text-muted-foreground">Concept build</span>
+          ) : null}
+        </div>
+        <h3 className="mt-2 text-xl font-semibold tracking-tight">
+          <Link href={`/projects/${project.slug}`} className="hover:text-accent">
+            {project.title}
+          </Link>
+        </h3>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{project.tagline}</p>
+        <div className="mt-4 flex flex-wrap gap-4 text-sm font-medium">
+          <Link href={`/projects/${project.slug}`} className="text-foreground transition-colors hover:text-accent">
+            {project.demo ? "Case study & demo →" : "Case study →"}
+          </Link>
+          {live ? (
+            <a href={live.url} target="_blank" rel="noreferrer" className="text-muted-foreground transition-colors hover:text-accent">
+              Try it live ↗
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </article>
+  );
+}

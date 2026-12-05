@@ -47,7 +47,7 @@ export const projects: Project[] = [
   {
     slug: "wayline",
     title: "Wayline",
-    tagline: "Tells Delhi commuters when to leave, not just how long the drive is.",
+    tagline: "Tells commuters anywhere in India when to leave, not just how long the drive is.",
     category: "Commute app",
     stack: ["Next.js", "TypeScript", "SQLite", "TomTom APIs", "Capacitor", "WidgetKit", "Chrome extension"],
     platforms: ["Web", "iPhone", "iOS widget", "Chrome"],
@@ -56,7 +56,7 @@ export const projects: Project[] = [
       phone: { src: "/projects/demos/wayline-demo-phone.mp4", poster: "/projects/demos/wayline-demo-phone.jpg" },
     },
     summary:
-      "Every arrival, precisely timed. Wayline is a Delhi NCR commute companion that solves backwards from your arrival target to a leave-by time, using live traffic snapshots and historical durations learned by clock time. It ships as a responsive web board, an iPhone app, a home-screen widget, and a Chrome reminder extension.",
+      "Every arrival, precisely timed. Wayline is a commute companion for routes anywhere in India: it solves backwards from your arrival target to a leave-by time, using live traffic snapshots and historical durations learned by clock time. It ships as a responsive web board, an iPhone app, a home-screen widget, and a Chrome reminder extension.",
     description: [
       "Wayline started as a web dashboard and grew into a multi-client product. The web app manages named routes, records live traffic snapshots, and predicts leave-by times from historical duration at the departure clock time. I added email/password auth with httpOnly session cookies plus Google and Apple OAuth, wrapped the web UI in an iPhone shell, built a home-screen widget that shares a read-only token through an App Group, and shipped a browser extension that bootstraps its own token from the web session to send leave-by reminders.",
     ],
@@ -64,7 +64,7 @@ export const projects: Project[] = [
       "Multiple named routes, each with an arrival target and an optional via point to pin the intended corridor.",
       "Leave-by time solved backwards from your arrival target using recorded history: last 7 days, then same week last year, then the live ETA.",
       "Paired return trips that stay in sync as either side is edited.",
-      "Route discovery with typeahead place search and up to three alternatives on dark map previews.",
+      "Route discovery with typeahead place search across India, ranked near your route, and up to three alternatives on dark map previews.",
       "History and insights: 7-day fastest/typical/slowest, on-time rate, today's 15-minute trend, a 24-hour best-time profile, and a same-week-last-year comparison.",
       "Live traffic snapshots refreshed by a background worker, so history builds even when the app is closed.",
       "iPhone app and home-screen widget showing the next route, live drive time, and leave-by, with zero-setup token sharing.",
@@ -108,6 +108,46 @@ export const projects: Project[] = [
       },
       { label: "GitHub", url: "https://github.com/SawarSingh/wayline" },
     ],
+  },
+  {
+    slug: "murmur",
+    title: "Murmur",
+    tagline: "Hold a key, say it, let go: private voice dictation into any Mac app.",
+    category: "Mac app",
+    cover: "/projects/murmur-cover.jpg",
+    stack: ["Swift", "SwiftUI", "AppKit", "WhisperKit", "Core ML", "Ollama", "Claude API"],
+    platforms: ["macOS menu bar"],
+    summary:
+      "A menu bar app for push-to-talk dictation. Hold fn, speak, release, and clean text is pasted into whatever field has focus: Mail, Slack, a browser, an editor. Speech is transcribed on the Mac with Whisper, so audio never leaves the machine, and an optional cleanup pass removes filler words and self-corrections.",
+    description: [
+      "Murmur is a native macOS app built in Swift. A global hotkey listener starts recording while the key is held, a floating pill shows a live waveform, and on release the audio is transcribed on-device with Whisper running on Core ML and the Neural Engine. The result is pasted into the focused field in any app.",
+      "Raw speech isn't writing, so the text goes through two cleanup stages. A built-in filter drops filler sounds and stutters instantly with no AI. An optional language model, either a local open-source model through Ollama or the Claude API, then handles the harder cases: \"like\" and \"you know\", false starts, and corrections such as \"at 3, no wait, at 4\". It matches the tone of the app you're typing in, formal in email and casual in chat.",
+      "It also adapts to you without retraining any model. A personal dictionary steers recognition toward your names and jargon, and Murmur learns spellings from your corrections, suggests words you use often, adjusts each app's style to your edits, and shows the cleanup model examples of your own writing.",
+    ],
+    features: [
+      "Push-to-talk on fn (or another key), and double-tap for hands-free dictation.",
+      "On-device Whisper transcription with a choice of speech model; works offline after the first download.",
+      "Free, instant filler removal, plus optional AI cleanup with a local model or Claude.",
+      "Per-app style: formal in email and documents, casual in chat, detected from the app or website.",
+      "Personal dictionary, voice snippets, and learning from your corrections and edits.",
+      "Guided setup for Microphone and Accessibility permissions, launch at login, and a local history of recent dictations.",
+    ],
+    highlights: [
+      "Ran speech recognition fully on-device with Core ML, so audio never leaves the Mac.",
+      "Designed a two-stage cleanup: a deterministic filter first, then a language model only where judgment is needed.",
+      "Long dictations are cleaned in pieces, and a check rejects any output that drops details from what was said.",
+      "Built a learning layer on top of fixed models, using spelling corrections, edit-based style and writing examples, all stored locally.",
+    ],
+    screenshots: [
+      {
+        src: "/projects/murmur-settings.jpg",
+        caption: "Settings: hold-to-dictate key, hands-free mode and permissions, with tabs for models, dictionary, snippets, style and cleanup.",
+      },
+    ],
+    year: 2026,
+    featured: true,
+    image: "/projects/murmur-cover.jpg",
+    links: [],
   },
   {
     slug: "fade-and-co",
@@ -172,45 +212,6 @@ export const projects: Project[] = [
       { label: "Live demo", url: "https://web-production-943f6098.up.railway.app" },
       { label: "GitHub", url: "https://github.com/SawarSingh/fadeandco" },
     ],
-  },
-  {
-    slug: "murmur",
-    title: "Murmur",
-    tagline: "Hold a key, say it, let go: private voice dictation into any Mac app.",
-    category: "Mac app",
-    cover: "/projects/murmur-cover.jpg",
-    stack: ["Swift", "SwiftUI", "AppKit", "WhisperKit", "Core ML", "Ollama", "Claude API"],
-    platforms: ["macOS menu bar"],
-    summary:
-      "A menu bar app for push-to-talk dictation. Hold fn, speak, release, and clean text is pasted into whatever field has focus: Mail, Slack, a browser, an editor. Speech is transcribed on the Mac with Whisper, so audio never leaves the machine, and an optional cleanup pass removes filler words and self-corrections.",
-    description: [
-      "Murmur is a native macOS app built in Swift. A global hotkey listener starts recording while the key is held, a floating pill shows a live waveform, and on release the audio is transcribed on-device with Whisper running on Core ML and the Neural Engine. The result is pasted into the focused field in any app.",
-      "Raw speech isn't writing, so the text goes through two cleanup stages. A built-in filter drops filler sounds and stutters instantly with no AI. An optional language model, either a local open-source model through Ollama or the Claude API, then handles the harder cases: \"like\" and \"you know\", false starts, and corrections such as \"at 3, no wait, at 4\". It matches the tone of the app you're typing in, formal in email and casual in chat.",
-      "It also adapts to you without retraining any model. A personal dictionary steers recognition toward your names and jargon, and Murmur learns spellings from your corrections, suggests words you use often, adjusts each app's style to your edits, and shows the cleanup model examples of your own writing.",
-    ],
-    features: [
-      "Push-to-talk on fn (or another key), and double-tap for hands-free dictation.",
-      "On-device Whisper transcription with a choice of speech model; works offline after the first download.",
-      "Free, instant filler removal, plus optional AI cleanup with a local model or Claude.",
-      "Per-app style: formal in email and documents, casual in chat, detected from the app or website.",
-      "Personal dictionary, voice snippets, and learning from your corrections and edits.",
-      "Guided setup for Microphone and Accessibility permissions, launch at login, and a local history of recent dictations.",
-    ],
-    highlights: [
-      "Ran speech recognition fully on-device with Core ML, so audio never leaves the Mac.",
-      "Designed a two-stage cleanup: a deterministic filter first, then a language model only where judgment is needed.",
-      "Long dictations are cleaned in pieces, and a check rejects any output that drops details from what was said.",
-      "Built a learning layer on top of fixed models, using spelling corrections, edit-based style and writing examples, all stored locally.",
-    ],
-    screenshots: [
-      {
-        src: "/projects/murmur-settings.jpg",
-        caption: "Settings: hold-to-dictate key, hands-free mode and permissions, with tabs for models, dictionary, snippets, style and cleanup.",
-      },
-    ],
-    year: 2026,
-    image: "/projects/murmur-cover.jpg",
-    links: [],
   },
 ];
 
