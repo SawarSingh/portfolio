@@ -147,7 +147,12 @@ export const projects: Project[] = [
     year: 2026,
     featured: true,
     image: "/projects/murmur-cover.jpg",
-    links: [],
+    status: "live",
+    links: [
+      { label: "Live site", url: "https://murmurmac.vercel.app" },
+      { label: "Download for Mac", url: "https://github.com/SawarSingh/murmur/releases/latest/download/Murmur.dmg" },
+      { label: "GitHub", url: "https://github.com/SawarSingh/murmur" },
+    ],
   },
   {
     slug: "fade-and-co",
