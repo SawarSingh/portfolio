@@ -153,7 +153,10 @@ export const projects: Project[] = [
     year: 2026,
     featured: true,
     image: "/projects/murmur-cover.jpg",
-    links: [],
+    links: [
+      { label: "Download for Mac", url: "https://github.com/SawarSingh/murmur/releases/latest/download/Murmur.dmg" },
+      { label: "GitHub", url: "https://github.com/SawarSingh/murmur" },
+    ],
   },
   {
     slug: "fade-and-co",
