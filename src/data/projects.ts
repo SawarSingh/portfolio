@@ -121,20 +121,20 @@ export const projects: Project[] = [
       desktop: { src: "/projects/demos/saymuse-demo-desktop.mp4", poster: "/projects/demos/saymuse-demo-desktop.jpg" },
       note: "An animated walkthrough built from Saymuse's real recording pill, its status labels and the app icon; the apps it types into are stand-ins. Unmute to hear the dictation.",
     },
-    stack: ["Swift", "SwiftUI", "WhisperKit", "Core ML", "Rust", "Tauri", "whisper.cpp", "Ollama", "Claude API"],
+    stack: ["Swift", "SwiftUI", "WhisperKit", "Core ML", "Rust", "Tauri", "whisper.cpp", "Ollama", "Claude API", "Gemini API"],
     platforms: ["macOS", "Windows", "Linux"],
     summary:
       "A multi-platform app for push-to-talk dictation on Mac, Windows and Linux. Hold a key, speak, release, and clean text is pasted into whatever field has focus: email, Slack, a browser, an editor. Speech is transcribed on the computer with Whisper, so audio never leaves the machine, and an optional cleanup pass removes filler words and self-corrections.",
     description: [
       "Saymuse is a native macOS app built in Swift. A global hotkey listener starts recording while the key is held, a floating pill shows a live waveform, and on release the audio is transcribed on-device with Whisper running on Core ML and the Neural Engine. The result is pasted into the focused field in any app.",
       "The Windows and Linux version is a separate Rust app built with Tauri, sharing the Mac app's behaviour, prompts and safety checks. It transcribes with whisper.cpp, listens for the key with a low-level keyboard hook on Windows and X11 and through /dev/input on Wayland, and lives in the system tray with the same recording pill. Its text pipeline is a standalone Rust library with unit tests, and GitHub Actions builds the Windows and Linux installers.",
-      "Raw speech isn't writing, so the text goes through two cleanup stages. A built-in filter drops filler sounds and stutters instantly with no AI. An optional language model, either a local open-source model through Ollama or the Claude API, then handles the harder cases: \"like\" and \"you know\", false starts, and corrections such as \"at 3, no wait, at 4\". It matches the tone of the app you're typing in, formal in email and casual in chat.",
+      "Raw speech isn't writing, so the text goes through two cleanup stages. A built-in filter drops filler sounds and stutters instantly with no AI. An optional language model, either a local open-source model through Ollama or the Claude or Gemini API, then handles the harder cases: \"like\" and \"you know\", false starts, and corrections such as \"at 3, no wait, at 4\". It matches the tone of the app you're typing in, formal in email and casual in chat.",
       "It also adapts to you without retraining any model. A personal dictionary steers recognition toward your names and jargon, and Saymuse learns spellings from your corrections, suggests words you use often, adjusts each app's style to your edits, and shows the cleanup model examples of your own writing.",
     ],
     features: [
       "Runs on Mac, Windows and Linux: push-to-talk on fn or Right Ctrl (or another key), and double-tap for hands-free dictation.",
       "On-device Whisper transcription with a choice of speech model; works offline after the first download.",
-      "Free, instant filler removal, plus optional AI cleanup with a local model or Claude.",
+      "Free, instant filler removal, plus optional AI cleanup with a local model, Claude or Gemini.",
       "Per-app style: formal in email and documents, casual in chat, detected from the app or website.",
       "Personal dictionary and voice snippets everywhere, plus learning from your corrections and edits on the Mac.",
       "Guided setup for each system's permissions (including Wayland's), a try-it tutorial, launch at login, and a local history of recent dictations.",
