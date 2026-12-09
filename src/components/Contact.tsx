@@ -42,6 +42,19 @@ export function Contact() {
               </a>
             ))}
           </div>
+
+          <p className="mt-8 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
+            Need a bigger team? I co-founded{" "}
+            <a
+              href="https://shipcraftapp.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-foreground underline decoration-accent/60 underline-offset-4 hover:text-accent"
+            >
+              Avora
+            </a>{" "}
+            with Prerit Rajput: websites, apps and AI automations for growing businesses, designed and built by two of us.
+          </p>
         </div>
       </div>
     </section>
