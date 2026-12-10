@@ -28,6 +28,7 @@ export const profile: Profile = {
   bio: [
     "I'm a software engineer in Delhi. I take products from an idea to something real people use: the interface, the backend, the data, and the deployment.",
     "I've shipped a commute app across the web, iPhone, a home-screen widget and a Chrome extension, booking software for small businesses, and a private voice dictation app for Mac, Windows and Linux. I like work where the design and the engineering both have to be right, and I care about things being fast, clear and dependable.",
+    "I also co-founded Avora with Prerit Rajput, a small studio that builds websites, web apps and client portals for businesses. There I lead the apps, AI and integrations.",
   ],
   email: "sawar.pratapsingh2021@gmail.com",
   resumeUrl: "",

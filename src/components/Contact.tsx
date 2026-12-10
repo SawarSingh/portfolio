@@ -42,6 +42,19 @@ export function Contact() {
               </a>
             ))}
           </div>
+
+          <p className="mt-8 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
+            Need a bigger team? I co-founded{" "}
+            <a
+              href="https://avorastudio.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-foreground underline decoration-accent/60 underline-offset-4 hover:text-accent"
+            >
+              Avora
+            </a>{" "}
+            with Prerit Rajput, a design and development studio building websites, web apps, client portals and AI automations for businesses. I lead the apps, AI and integrations.
+          </p>
         </div>
       </div>
     </section>
